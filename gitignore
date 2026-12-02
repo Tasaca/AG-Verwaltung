@@ -1,0 +1,9 @@
+.env
+src/.env
+src/vendor/
+src/writable/cache/*
+src/writable/logs/*
+src/writable/session/*
+!src/writable/**/index.html
+.idea/
+.vscode/
