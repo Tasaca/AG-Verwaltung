@@ -1,0 +1,26 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  phpunit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: PHP einrichten
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: intl, mysqli, mbstring
+          coverage: none
+
+      - name: Abhängigkeiten installieren
+        working-directory: src
+        run: composer install --no-interaction --prefer-dist
+
+      - name: Tests ausführen
+        working-directory: src
+        run: composer test
